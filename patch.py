@@ -1,18 +1,16 @@
 """仓库地址：https://github.com/DarkKandaoMaster/vscode-claude-code-slash-collapse-patch
 VSCode Claude Code 斜杠命令折叠补丁
 
-问题：在 VSCode 的 Claude Code 扩展，`/goal <一大段文字>` 这类带长参数的斜杠命令消息，发出去之后会以完整原文渲染在对话流里，没有折叠按钮，长到一定程度会遮住整个页面。普通消息则会在超过一定高度时自动收起并显示“Show more”。
+问题：在 VSCode 的 Claude Code 扩展，/goal <一大段文字> 这类带长参数的斜杠命令消息，发出去之后会以完整原文渲染在对话流里，没有折叠按钮，长到一定程度会遮住整个页面。普通消息则会在超过一定高度时自动收起并显示“Show more”。
 
 解法：给该扩展打一个本地补丁，修改 webview 的一处渲染分支，让带长参数的斜杠命令消息，在对话流里变成约 7.5 行高的滚动框，而不是把整页撑满。
 
 用法
 
-```
 python patch.py            # 打补丁
 python patch.py --revert   # 还原
-```
 
-然后在 VSCode 里重启扩展生效，比如 `Ctrl+Shift+P` → `Restart Extension Host`。
+然后在 VSCode 里重启扩展生效，比如 Ctrl+Shift+P → Restart Extension Host。
 
 无其他依赖，Python 3 能直接跑。Windows/macOS/Linux 通用。
 
