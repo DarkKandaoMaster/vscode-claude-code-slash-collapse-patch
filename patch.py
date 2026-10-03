@@ -20,7 +20,7 @@ python patch.py --revert   # 还原
 - 扩展更新有可能导致补丁打不上。此时就需要修改代码了。可以让你的 AI 修改一下，或者来我仓库更新脚本。
 - 非官方，自负风险。
 
-已在 Claude Code for VS Code 2.1.227 上验证可用（2026-08-12）。
+已在 Claude Code for VS Code 2.1.227（2026-08-12）、2.1.288（2026-10-03）上验证可用。
 """
 
 MAX_HEIGHT = "7.5em"  # 默认7.5，想让滚动框更高/更矮改这里
@@ -31,12 +31,14 @@ EXT_GLOB = os.path.expanduser("~/.vscode/extensions/anthropic.claude-code-*/webv
 MARK = '"data-slash-collapse":!0'  # 幂等标记
 
 # 匹配： X("div",{className:`${M.userMessage} ${M.slashCommandMessage}`,children:T.text}
+# 2.1.288 起 children 被包了一层函数：children:EU(t.text)
 ANCHOR = re.compile(
-    r'(?P<jsx>\w+)\("div",\{className:`\$\{(?P<mod>\w+)\.userMessage\} '
-    r'\$\{(?P=mod)\.slashCommandMessage\}`,children:(?P<txt>[\w$]+\.text)\}'
+    r'(?P<jsx>[\w$]+)\("div",\{className:`\$\{(?P<mod>[\w$]+)\.userMessage\} '
+    r'\$\{(?P=mod)\.slashCommandMessage\}`,children:'
+    r'(?P<txt>(?P<fn>[\w$]+\()?[\w$]+\.text(?(fn)\)))\}'
 )
 # 老版本补丁（没有 MARK）也算已打过
-DONE = re.compile(r'slashCommandMessage\}`,children:\w+\("div",\{[^}]*maxHeight')
+DONE = re.compile(r'slashCommandMessage\}`,children:[\w$]+\("div",\{[^}]*maxHeight')
 
 
 def patched(m):
